@@ -73,7 +73,7 @@ function JustificativaConsorcio() {
 
                                     <div>
                                         <strong>{formatarNome(cultura.nomeCultura)}</strong>
-                                        <img src={alfaceImg} alt={cultura.nomeCultura} />
+                                        <img src={cultura.arquivoFoto} alt={cultura.nomeCultura} />
                                     </div>
                                 </div>
                             ))}

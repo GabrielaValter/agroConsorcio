@@ -220,3 +220,85 @@
     font-size: 12px;
     margin: 0 18px 10px;
 }
+
+/* responsividade */
+@media (max-width: 800px) {
+
+    .informacao-container h3 {
+        font-size: 20px;
+        margin: 16px 18px;
+    }
+
+    .informacao-card {
+        padding: 16px;
+    }
+
+    .info-topo {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .img-info img {
+        width: 110px;
+        height: 90px;
+        display: block;
+    }
+
+    .info-topo h3 {
+        min-width: 0;
+        margin: 0;
+        font-size: 20px;
+    }
+
+    .info-grid {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .regioes-plantio {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .regioes-plantio strong {
+        font-size: 13px;
+    }
+
+    .card-consorcio-cultura {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .culturas-consorcio {
+        min-width: 0;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .culturas-consorcio img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .sinal-mais {
+        font-size: 18px;
+    }
+
+    .info-consorcio {
+        width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .info-consorcio h4 {
+        font-size: 16px;
+    }
+
+    .button-justificativa {
+        align-self: center;
+    }
+}

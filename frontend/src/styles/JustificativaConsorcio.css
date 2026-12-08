@@ -121,3 +121,59 @@
     color: #b00020;
     font-size: 12px;
 }
+
+/* responsividade */
+@media (max-width: 800px) {
+
+    .justificativa-container {
+        padding: 18px 16px 30px;
+    }
+
+    .justificativa-container h3 {
+        font-size: 20px;
+    }
+
+    .justificativa-topo {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .cultura-resultado {
+        gap: 12px;
+    }
+
+    .cultura-resultado img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .icone-corrente {
+        font-size: 18px;
+    }
+
+    .justificativa-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .justificativa-grid .coluna-esquerda {
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .justificativa-grid .coluna-direita {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .bloco-justificativa,
+    .mini-card-cultura {
+        min-height: auto;
+        padding: 14px 16px;
+        overflow-wrap: anywhere;
+    }
+}

@@ -149,7 +149,7 @@ function InformacaoCultura() {
 
                             <div className="info-topo">
                                 <div className="img-info">
-                                    <img src={alfaceImg} alt={cultura.nomeCultura} />
+                                    <img src={cultura.arquivoFoto} alt={cultura.nomeCultura} />
                                 </div>
 
                                 <h3>{formatarNome(cultura.nomeCultura)}</h3>
@@ -232,11 +232,11 @@ function InformacaoCultura() {
                                         <div className="card-consorcio-cultura recomendada" key={relacao.idRelacao}>
 
                                             <div className="culturas-consorcio">
-                                                <img src={alfaceImg} alt={cultura.nomeCultura}/>
+                                                <img src={cultura.arquivoFoto} alt={cultura.nomeCultura}/>
                                                 {obterOutrasCulturas(relacao).map((outraCultura) => (
                                                     <div key={outraCultura.idCultura} className="cultura-associada">
                                                         <span className="sinal-mais">+</span>
-                                                        <img src={alfaceImg} alt={outraCultura.nomeCultura}/>
+                                                        <img src={outraCultura.arquivoFoto} alt={outraCultura.nomeCultura}/>
                                                     </div>
                                                 ))}
                                             </div>
@@ -269,12 +269,12 @@ function InformacaoCultura() {
                                         <div className="card-consorcio-cultura nao-recomendada" key={relacao.idRelacao}>
 
                                             <div className="culturas-consorcio">
-                                                <img src={alfaceImg} alt={cultura.nomeCultura}/>
+                                                <img src={cultura.arquivoFoto} alt={cultura.nomeCultura}/>
 
                                                 {obterOutrasCulturas(relacao).map((outraCultura) => (
                                                     <div key={outraCultura.idCultura} className="cultura-associada">
                                                         <span className="sinal-mais">+</span>
-                                                        <img src={alfaceImg} alt={outraCultura.nomeCultura}/>
+                                                        <img src={outraCultura.arquivoFoto} alt={outraCultura.nomeCultura}/>
                                                     </div>
                                                 ))}
                                             </div>

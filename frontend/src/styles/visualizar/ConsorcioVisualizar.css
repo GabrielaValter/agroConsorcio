@@ -35,3 +35,23 @@
 .radio-filtro {
     font-size: 12px;
 }
+
+/* responsividade */
+@media (max-width: 800px) {
+
+    .visualizar-page .filtrar-tipo {
+        width: 100%;
+        margin-left: 0;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .filtrar-tipo button {
+        font-size: 11px;
+    }
+
+    .radio-filtro {
+        font-size: 11px;
+    }
+}

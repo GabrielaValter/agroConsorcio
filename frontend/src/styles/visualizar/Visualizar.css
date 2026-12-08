@@ -1,6 +1,5 @@
 .visualizar-page {
     min-height: 100vh;
-    height: 100vh;
     display: flex;
     flex-direction: column;
     background-color: #F7F3ED;
@@ -266,20 +265,70 @@
 }
 
 
-/* Responsividade */
+/* responsividade */
 @media (max-width: 800px) {
-    .visualizar-container h2 {
-        font-size: 23px;
-        margin: 8px 0 12px 8px;
+
+    .visualizar-page {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .visualizar-container {
+        flex: 1;
+        min-height: 0;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    /* cabeçalho */
+    .visualizar-header {
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        padding: 0 18px;
+        gap: 12px;
+    }
+
+    .visualizar-header h2 {
+        font-size: 20px;
+        margin: 0;
+    }
+
+    .acoes-header {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .button-adicionar {
+        min-width: 0;
+        font-size: 13px;
+        padding: 9px 20px;
+    }
+
+    /* barra de pesquisa */
+    .visualizar-page .barra-busca-container {
+        flex-direction: column;
+        align-items: stretch;
+        flex-shrink: 0;
+        padding: 0 18px;
+        gap: 12px;
+        margin-bottom: 15px;
     }
 
     .barra-busca {
+        min-width: 0;
+        font-size: 16px;
         position: static;
-        width: 90%;
-        margin: 0 auto;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
     }
-    
+
     .barra-busca input {
+        min-width: 0;
         font-size: 12px;
     }
 
@@ -287,31 +336,75 @@
         font-size: 11px;
     }
 
-    .tabela-wrapper {
+    /* área com rolagem independente */
+    .visualizar-card {
+        flex: 1;
         width: 100%;
+        min-width: 0;
+        min-height: 0;
         overflow-x: auto;
-
-        /* Oculta a barra de rolagem */
-        scrollbar-width: none;
-        -ms-overflow-style: none;
+        overflow-y: auto;
+        background-color: #F7F3ED;
     }
 
-    /* Oculta a barra de rolagem */
-    .tabela-wrapper::-webkit-scrollbar {
-        display: none;
+    /* tabela */
+    .tabela-wrapper {
+        width: 100%;
+        overflow: visible;
     }
 
     .tabela-wrapper table {
         min-width: 680px;
         table-layout: fixed;
         margin-top: 10px;
-    }    
+    }
 
+    .tabela-wrapper th {
+        font-size: 13px;
+        padding: 10px 15px;
+    }
+
+    .tabela-wrapper td {
+        font-size: 12px;
+        padding: 10px 15px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .tabela-wrapper th:last-child,
+    .tabela-wrapper td:last-child {
+        width: 100px;
+    }
+
+    /* botões de ação */
     .acoes {
         gap: 18px;
     }
 
-    .voltar {
-        right: 25px;
+    .buttonEditar,
+    .buttonExcluir {
+        font-size: 20px;
+    }
+
+    /* paginação */
+    .paginacao {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .paginacao span {
+        font-size: 12px;
+    }
+
+    .button-prox,
+    .button-ant {
+        min-width: 0;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    /* rodapé */
+    .visualizar-page > :last-child {
+        flex-shrink: 0;
     }
 }

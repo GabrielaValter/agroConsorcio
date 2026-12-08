@@ -129,7 +129,7 @@ function CatalogoCulturas() {
                         <div className="cultura-card" key={cultura.idCultura} onClick={() => navigate(`/informacaoCultura/${cultura.idCultura}`)}>
                             <h4>{formatarNome(cultura.nomeCultura)}</h4>
 
-                            <img src={alfaceImg} alt={cultura.nomeCultura}/>
+                            <img src={cultura.arquivoFoto} alt={cultura.nomeCultura}/>
 
                             <p>{cultura.familia || "-"}</p>
 

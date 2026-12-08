@@ -18,13 +18,17 @@ public class CorsConfig {
 
                 registry.addMapping("/**")
 //                        .allowedOrigins("http://localhost:5173")
-//                         acesso pelo celular
                         .allowedOrigins(
                                 "http://localhost:5173",
                                 "http://localhost:5174",
                                 "http://localhost:5175",
-                                "http://192.168.100.219:5175",
-                                "http://172.20.10.8:5174"
+
+//                                acesso pelo celular
+                                "http://192.168.100.69:5173",
+                                "http://192.168.100.69:5174",
+                                "http://192.168.100.69:5175",
+
+                                "https://racing-reunion-incentives-complications.trycloudflare.com" // para acesso remoto
                         )
                         .allowedMethods("*")
                         .allowedHeaders("*");

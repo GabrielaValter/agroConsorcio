@@ -70,6 +70,9 @@ function CulturaCadastro() {
                 try {
                     const cultura = await buscarCulturaPorId(id);
 
+                    console.log("Cultura recebida do backend:", cultura);
+                    console.log("Foto recebida:", cultura.arquivoFoto);
+                    
                     setForm({
                         nomeCultura: cultura.nomeCultura || "",
                         tipoCultura: cultura.tipoCultura || "",
@@ -135,6 +138,8 @@ function CulturaCadastro() {
             });
         }
     }
+
+
 
     function definirTitulo() {
         if (cadastro) {
@@ -276,6 +281,37 @@ function CulturaCadastro() {
         }
     }
 
+    const uploadFoto = async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        const dados = new FormData();
+        dados.append("file", file);
+        dados.append("upload_preset", "agro_consorcio");
+
+        try {
+            const response = await fetch("https://api.cloudinary.com/v1_1/kfzgjo8p/image/upload", {
+                method: "POST",
+                body: dados
+            });
+
+            if (!response.ok) {
+                throw new Error("Erro ao enviar a imagem");
+            }
+            
+            const resultado = await response.json();
+            setForm((anterior) => ({
+                ...anterior,
+                arquivoFoto: resultado.secure_url
+            }));
+
+            console.log("Imagem enviada:", resultado.secure_url);
+        } catch (error) {
+            console.error("Erro ao enviar imagem:", error);
+            alert("Não foi possível enviar a imagem.");
+        }
+    };
+
     // envio do formulário
     async function handleSubmit(e) {
         e.preventDefault();
@@ -400,7 +436,17 @@ function CulturaCadastro() {
                                 <textarea name="observacaoCultura" placeholder="Observações sobre a cultura" value={form.observacaoCultura} onChange={alterarCampo} />
 
                                 <label>Foto da cultura <span className="obrigatorio">*</span></label>
-                                <input type="text" name="arquivoFoto" placeholder="URL ou caminho da imagem" value={form.arquivoFoto} onChange={alterarCampo} />
+                                <input className="input-foto" type="file" accept="image/*" onChange={uploadFoto} />
+                                {form.arquivoFoto &&
+                                    <div className="preview-foto">
+                                        <img src={form.arquivoFoto} alt={`Foto de ${form.nomeCultura || "cultura"}`} 
+                                        />
+                                        <div className="preview-foto-info">
+                                            <span>Imagem selecionada</span>
+                                            <small>Escolha outro arquivo para substituir</small>
+                                        </div>
+                                    </div>
+                                }
                                 {erros.arquivoFoto && <p className="erro">{erros.arquivoFoto}</p>}
 
                                 <label>Região principal de plantio</label>

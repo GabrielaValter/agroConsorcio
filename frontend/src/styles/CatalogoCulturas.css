@@ -1,6 +1,5 @@
 .catalogo-page {
     min-height: 100vh;
-    height: 100vh;
     display: flex;
     flex-direction: column;
     background-color: #F7F3ED;
@@ -155,4 +154,50 @@
 
 .info-card span:first-child {
     border-right: 1px solid #255220f5;
+}
+
+/* responsividade */
+@media (max-width: 600px) {
+
+    .catalogo-container h3 {
+        font-size: 20px;
+        margin: 16px 18px;
+    }
+
+    .barra-busca-cultura {
+        position: static;
+        margin: 0 18px 15px;
+    }
+
+    .barra-busca-cultura input {
+        min-width: 0;
+    }
+
+    .filtro-cultura {
+        gap: 8px;
+        margin: 0 18px;
+    }
+
+    .filtro-cultura button {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .span-filtro {
+        width: 100%;
+    }
+
+    .catalogo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        margin: 20px 18px;
+    }
+
+    .cultura-card {
+        width: 100%;
+    }
+
+    .cultura-card img {
+        height: 110px;
+    }
 }
